@@ -36,8 +36,18 @@ app.use(cors({
 }));
 app.use(express.json());
 
+const SERVER_START_TIME = Date.now();
+
 app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ status: 'ok' });
+  const uptimeSeconds = Math.floor((Date.now() - SERVER_START_TIME) / 1000);
+  const uptimeHuman = `${Math.floor(uptimeSeconds / 3600)}h ${Math.floor((uptimeSeconds % 3600) / 60)}m ${uptimeSeconds % 60}s`;
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: uptimeHuman,
+    uptimeSeconds,
+    env: process.env.NODE_ENV || 'development',
+  });
 });
 
 app.use('/api/projects', projectsRouter);
