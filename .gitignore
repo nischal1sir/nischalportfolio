@@ -10,10 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-*.local
-.env
-.env.example
-backend/.env
 tsconfig.node.tsbuildinfo
 DEPLOYMENT.md
 
